@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card shadow-sm">
+  <div class="card-body">
+    <h3 class="mb-3">Hệ hỗ trợ ra quyết định – Định hướng sản phẩm</h3>
+    <p class="text-muted">Tải dữ liệu (.csv/.xls/.xlsx) có các cột như <code>sold_units</code>, <code>rating_avg</code>, <code>review_count</code> (tự nhận diện theo tên/đặc trưng).</p>
+    <form action="{{ url_for('upload') }}" method="post" enctype="multipart/form-data" class="row g-3">
+      <div class="col-md-8">
+        <input class="form-control" type="file" name="file" required>
+      </div>
+      <div class="col-md-4 d-grid">
+        <button class="btn btn-primary" type="submit">Tải lên & Phân tích</button>
+      </div>
+    </form>
+    {% if has_data %}
+      <hr>
+      <p class="mb-0">Đã có dữ liệu gần nhất: <strong>{{ last_upload }}</strong></p>
+      <a class="btn btn-success mt-2" href="{{ url_for('dashboard') }}">Xem Dashboard</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

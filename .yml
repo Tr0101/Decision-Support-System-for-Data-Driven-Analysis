@@ -1,0 +1,11 @@
+---
+
+### 2️⃣ (Optional) Đổi tên `app/` → `utils/` (nếu bên trong là xử lý data)
+Nếu `app/` chứa:
+- `column_detector.py`
+- `data_cleaner.py`
+- `recommender.py`
+
+👉 đổi thành:
+```txt
+utils/
